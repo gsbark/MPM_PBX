@@ -1,0 +1,37 @@
+##########################
+# units : mm, N, MPa, ms, g 
+##########################
+
+#Model parameters Estane (Ref: Udaykumar 2022)
+Binder:
+  T0: 298.0                          #K
+  cv: 2000.0                         #N*mm/(g*K)
+  N_prony: 20                        #Set to 0 to use hyperelastic model
+  lamda: 82.1                        #MPa
+  K0 : 3.65e+3
+  p_rho : 1.19e-3                    #g/(mm^3)
+HMX:
+  p_rho : 1.9e-3                     #g/(mm^3)
+  rotations : False
+Interface:
+  type : CMZ
+  num_points: 2000
+MPM_config:
+  n_grid : 512
+  mat_points_per_cell: 4
+  l_edge : 1.5
+Analysis_config:
+  dt : 1.0e-8                 #ms
+  impact_V0: -1000.0
+Geometry: 
+  Domain: 'Mult'
+  r_theta: 45 
+  radius: 0.001
+  length_x: 1.0
+  length_y: 1.0
+  geo_file: Input/Parametric/new_polygons_0.pkl
+Output:
+  saved frames : 10
+  time frame : 5e-5
+
+

@@ -1,0 +1,56 @@
+##########################
+# units : mm, N, MPa, ms, g 
+##########################
+
+#Model parameters Estane (Ref: Udaykumar 2022)
+Binder:
+  T0: 298.0                          #K
+  cv: 2000.0                         #N*mm/(g*K)
+  N_prony: 20                        #Set to 0 to use hyperelastic model
+  lamda: 82.1                        #MPa
+  K0 : 3.65e+3
+  p_rho : 1.19e-3                    #g/(mm^3)
+HMX:
+  p_rho : 1.9e-3                     #g/(mm^3)
+Interface:
+  type : CMZ
+  num_points: 2000
+MPM_config:
+  n_grid : 512
+  l_edge : 0.015
+Analysis_config:
+  dt : 1.0e-10                 #ms
+  impact_V0: -500.0
+Geometry: 
+  Domain: 'Micro'
+  r_theta: 45 
+  radius: 0.001
+  length_x: 0.01
+  length_y: 0.01
+Output:
+  saved frames : 10
+
+
+
+
+
+#Configs
+#---------------
+#PBX_meso
+#HMX:
+#Binder:
+#timeframe saved:2.0e-5
+#timestep:1.0e-8
+
+#PBX_micro
+#HMX:55606
+#Binder:57698
+#timeframe saved:2.0e-5
+#timestep:1.0e-8
+
+
+
+# Heat_transfer:
+#   heat_cap : 1.0
+#   conductivity: 1.0
+#   gamma_bar: 1.0
